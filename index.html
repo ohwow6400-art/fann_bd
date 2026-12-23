@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สุขสันต์วันเกิดน้าาา 26/12 🤍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-a: #ffffff;
+      --bg-b: #f4f7f9;
+      --bg-c: #edf2f5;
+      --card: #ffffff;
+      --line: #e5eaee;
+      --red: #c62828;
+      --red-soft: #fdf2f2;
+      --green: #2e6b4e;
+      --green-soft: #f0f7f3;
+      --gold: #c9a227;
+      --ink: #2c2f33;
+      --muted: #6c737b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Mali', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 55%, var(--bg-c) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 10px;
+      z-index: 2;
+      pointer-events: none;
+      border-top: 2px solid #dfe5ea;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 5px;
+      position: relative;
+      animation: glow 2s infinite ease-in-out alternate;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 2px;
+      width: 6px;
+      height: 5px;
+      background: #cfd6dc;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #fff9c4; box-shadow: 0 0 10px #f6e05e; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffffff; box-shadow: 0 0 10px #d6e4f0; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #e57373; box-shadow: 0 0 10px rgba(229, 115, 115, 0.7); animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #81c784; box-shadow: 0 0 10px rgba(129, 199, 132, 0.7); animation-delay: 1.35s; }
+
+    @keyframes glow {
+      0% { opacity: 0.5; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 470px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--line);
+      border-radius: 30px;
+      padding: 34px 24px 28px;
+      box-shadow: 0 20px 55px rgba(38, 50, 56, 0.08), 0 2px 8px rgba(38, 50, 56, 0.04);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #f8fafc 0%, var(--gold) 25%, #e57373 50%, var(--green) 75%, #f8fafc 100%);
+      opacity: 0.8;
+    }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e1e7ec;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.28);
+    }
+
+    .dot.done {
+      background: var(--green);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f6f8fa;
+      border: 1px solid #e3e8ee;
+      color: var(--green);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-emoji {
+      font-size: 3.3rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-size: 1.42rem;
+      line-height: 1.48;
+      color: var(--ink);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .inline-sentence {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"] {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--ink);
+      background: #fbfcfd;
+      border: 2px solid #dce3e9;
+      border-radius: 14px;
+      padding: 10px 14px;
+      outline: none;
+      width: 100%;
+      max-width: 180px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input[type="text"]:focus {
+      background: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.14);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: #ffffff;
+      color: var(--green);
+      border: 2px solid #cfe0d7;
+      box-shadow: 0 8px 20px rgba(46, 107, 78, 0.08);
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .btn-open {
+      background: var(--red);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(198, 40, 40, 0.18);
+    }
+
+    .btn-open:hover {
+      background: #b71c1c;
+    }
+
+    .btn-soft {
+      background: #f5f7f9;
+      color: var(--ink);
+      border: 1.5px solid #dce3e9;
+    }
+
+    .btn-soft:hover {
+      background: #ebeff3;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .choice-btn {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid #e1e7ec;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--gold);
+      background: #fffdf7;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(201, 162, 39, 0.12);
+    }
+
+    .choice-tag {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f4f7f9;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .feedback {
+      min-height: 26px;
+      margin-top: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    .feedback.ok {
+      color: var(--green);
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.36s ease;
+    }
+
+    .gift-stage {
+      margin: 4px auto 14px;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-svg {
+      width: 136px;
+      height: 136px;
+      filter: drop-shadow(0 12px 22px rgba(38, 50, 56, 0.12));
+      animation: float 2.4s ease-in-out infinite;
+    }
+
+    .picked-tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #d7e8df;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .row-actions .btn {
+      flex: 1;
+    }
+
+    .letter {
+      background: #ffffff;
+      border: 1.5px dashed #d8c27d;
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin: 12px 0 18px;
+      text-align: center;
+      line-height: 1.9;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #36393f;
+      box-shadow: inset 0 0 28px rgba(244, 247, 249, 0.85);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <div class="lights" id="lights"></div>
+
+  <main class="shell">
+    <section class="card" id="card">
+      <div class="progress" id="progress">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="step active" id="step-1">
+        <div class="badge">❄️ White Christmas Birthday</div>
+        <div class="hero-emoji">🤍</div>
+        <h1>หื้มมมใครนิ</h1>
+        <form id="form-name" novalidate>
+          <div class="inline-sentence">
+            <input type="text" id="input-name" placeholder="ใส่ชื่อตรงนี้" autocomplete="off" aria-label="ชื่อ">
+            <span>งายย</span>
+          </div>
+          <button type="submit" class="btn btn-primary">ไปต่อเลย ✨</button>
+          <div class="feedback" id="fb-name"></div>
+        </form>
+      </div>
+
+      <div class="step" id="step-2">
+        <div class="badge">🎄 ทวนความจำหน่อย</div>
+        <div class="hero-emoji">🎂</div>
+        <h1>วันนี้วันเกิดใครน้าาทวนความจำหน่อย</h1>
+        <div class="choices" id="birthday-choices">
+          <button type="button" class="choice-btn" data-choice="A: วันเกิดเมีย เกิดวันที่ 26/12">
+            <span class="choice-tag">A</span>
+            <span>วันเกิดเมีย เกิดวันที่ 26/12</span>
+          </button>
+          <button type="button" class="choice-btn" data-choice="B: วันเกิดแฟน เกิดวันที่ 26/12">
+            <span class="choice-tag">B</span>
+            <span>วันเกิดแฟน เกิดวันที่ 26/12</span>
+          </button>
+          <button type="button" class="choice-btn" data-choice="C: วันเกิดภรรยา เกิดวันที่ 26/12">
+            <span class="choice-tag">C</span>
+            <span>วันเกิดภรรยา เกิดวันที่ 26/12</span>
+          </button>
+        </div>
+        <div class="feedback ok" id="fb-choice"></div>
+      </div>
+
+      <div class="step" id="step-3">
+        <div class="badge">🎁 กล่องของขวัญสีขาว</div>
+        <div class="gift-stage">
+          <svg class="gift-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="22" y="58" width="96" height="66" rx="10" fill="#ffffff" stroke="#dce3e9" stroke-width="2.5"/>
+            <rect x="61" y="58" width="18" height="66" fill="#c62828"/>
+            <rect x="16" y="42" width="108" height="22" rx="8" fill="#f9fbfc" stroke="#dce3e9" stroke-width="2.5"/>
+            <rect x="61" y="42" width="18" height="22" fill="#d32f2f"/>
+            <path d="M70 42C56 16 32 22 40 38C44 45 58 42 70 42Z" fill="#e53935"/>
+            <path d="M70 42C84 16 108 22 100 38C96 45 82 42 70 42Z" fill="#c62828"/>
+            <circle cx="70" cy="40" r="7" fill="#c9a227"/>
+          </svg>
+        </div>
+        <div class="picked-tag" id="picked-summary"></div>
+        <h1>มีกล่องของขวัญมาจะเปิดไหม</h1>
+        <div class="row-actions">
+          <button type="button" class="btn btn-open" id="btn-open">เปิด 🎁</button>
+          <button type="button" class="btn btn-soft" id="btn-skip">ไม่เปิด 🙈</button>
+        </div>
+      </div>
+
+      <div class="step" id="step-4">
+        <div class="badge">🤍 Happy Birthday 26/12</div>
+        <div class="hero-emoji">🎉</div>
+        <h1>สุขสันต์วันเกิดน้าาา</h1>
+        <div class="letter">
+          สุขสันต์วันเกิดน้าาาที่รักของเค้าเด็กน้อยลงอีก 1 ปีแล้วน้าาาใกล้จบ ม.5 แล้วด้วยยยอยู่กับเค้านานๆน้าา รักเธอมากกกเลยย เค้าม่ายมีอารายให้เลยมีแค่เว็บเล็กๆน้อยๆให้เธอน้าาาอยู่กับเค้าไปนานๆน้าาาเค้ารักเธอมากกรักจนไม่รู้ว่าจะรักยังไงแล้วว:&gt; อยากไปหามากเลยยไว้โตไปเราไปเที่ยวด้วยกันน้าาตั้งใจใส่สีขาวให้เยอะๆเพราะเธอชอบสีขาวเลยน้า แต่ก็อย่าเพิ่งเบื่อธีมนี้น้า อิอิ
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-replay">เล่นอีกรอบ ❄️</button>
+        <div class="footer-note">26/12 • White Christmas for You</div>
+      </div>
+
+      <div class="step" id="step-5">
+        <div class="badge">🥺 งอนแล้วนะ</div>
+        <div class="hero-emoji">😤</div>
+        <h1>จำไว้:&lt;</h1>
+        <button type="button" class="btn btn-open" id="btn-back-gift" style="width:100%; margin-top:10px;">โอ๋ๆ กลับไปเปิดก็ได้ 🎁</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ALLOWED_NAMES = new Set(['ม่อน', 'เมีย', 'แฟน', 'ภรรยา']);
+
+    const state = {
+      name: '',
+      picked: ''
+    };
+
+    const cardEl = document.getElementById('card');
+    const dots = Array.from(document.querySelectorAll('#progress .dot'));
+    const steps = {
+      1: document.getElementById('step-1'),
+      2: document.getElementById('step-2'),
+      3: document.getElementById('step-3'),
+      4: document.getElementById('step-4'),
+      5: document.getElementById('step-5')
+    };
+
+    function showStep(n) {
+      Object.entries(steps).forEach(([k, el]) => {
+        el.classList.toggle('active', Number(k) === n);
+      });
+      const progressIndex = n === 5 ? 2 : Math.min(3, n - 1);
+      dots.forEach((dot, idx) => {
+        dot.classList.remove('active', 'done');
+        if (idx < progressIndex) dot.classList.add('done');
+        if (idx === progressIndex) dot.classList.add('active');
+      });
+    }
+
+    function shakeCard() {
+      cardEl.classList.remove('shake');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('shake');
+    }
+
+    function fireConfetti() {
+      if (typeof confetti !== 'function') return;
+      const colors = ['#ffffff', '#f5e6ab', '#e57373', '#2e6b4e', '#dce3e9'];
+      confetti({
+        particleCount: 95,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors
+      });
+      setTimeout(() => {
+        confetti({
+          particleCount: 55,
+          angle: 60,
+          spread: 60,
+          origin: { x: 0 },
+          colors
+        });
+        confetti({
+          particleCount: 55,
+          angle: 120,
+          spread: 60,
+          origin: { x: 1 },
+          colors
+        });
+      }, 280);
+    }
+
+    document.getElementById('form-name').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('input-name');
+      const fb = document.getElementById('fb-name');
+      const value = input.value.trim();
+
+      if (ALLOWED_NAMES.has(value)) {
+        state.name = value;
+        fb.textContent = '';
+        showStep(2);
+      } else {
+        fb.textContent = 'ใครเนี่ยไม่รู้จัก';
+        shakeCard();
+      }
+    });
+
+    document.getElementById('birthday-choices').addEventListener('click', (e) => {
+      const btn = e.target.closest('.choice-btn');
+      if (!btn) return;
+      state.picked = btn.dataset.choice;
+      document.getElementById('fb-choice').textContent = 'ถูกต้องที่สุดเลย ไม่มีผิดสักข้อ 🤍';
+      document.getElementById('picked-summary').textContent = `สำหรับ${state.name} • 26/12`;
+      setTimeout(() => showStep(3), 550);
+    });
+
+    document.getElementById('btn-open').addEventListener('click', () => {
+      showStep(4);
+      fireConfetti();
+    });
+
+    document.getElementById('btn-skip').addEventListener('click', () => {
+      shakeCard();
+      showStep(5);
+    });
+
+    document.getElementById('btn-back-gift').addEventListener('click', () => {
+      showStep(3);
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      state.name = '';
+      state.picked = '';
+      document.getElementById('input-name').value = '';
+      document.getElementById('fb-name').textContent = '';
+      document.getElementById('fb-choice').textContent = '';
+      showStep(1);
+    });
+
+    function buildLights() {
+      const container = document.getElementById('lights');
+      const count = Math.max(10, Math.floor(window.innerWidth / 46));
+      container.innerHTML = '';
+      for (let i = 0; i < count; i += 1) {
+        const bulb = document.createElement('span');
+        bulb.className = 'bulb';
+        container.appendChild(bulb);
+      }
+    }
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let rafId = null;
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const targetCount = Math.min(90, Math.max(35, Math.floor(canvas.width / 16)));
+      flakes = Array.from({ length: targetCount }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1.2,
+        vy: Math.random() * 1.0 + 0.4,
+        vx: (Math.random() - 0.5) * 0.45,
+        alpha: Math.random() * 0.45 + 0.45
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > canvas.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = canvas.width + 6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(218, 227, 235, ${f.alpha})`;
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', () => {
+      buildLights();
+      resizeSnow();
+    });
+
+    window.onload = () => {
+      buildLights();
+      resizeSnow();
+      if (rafId) cancelAnimationFrame(rafId);
+      drawSnow();
+    };
+  </script>
+</body>
+</html>
