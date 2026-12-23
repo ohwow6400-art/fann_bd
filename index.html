@@ -16,7 +16,6 @@
       --card: #ffffff;
       --line: #e5eaee;
       --red: #c62828;
-      --red-soft: #fdf2f2;
       --green: #2e6b4e;
       --green-soft: #f0f7f3;
       --gold: #c9a227;
@@ -50,6 +49,26 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
+    }
+
+    .bg-floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.3;
+      animation: drift 12s infinite ease-in-out;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(14deg); }
     }
 
     .lights {
@@ -91,8 +110,8 @@
     .bulb:nth-child(4n+4) { background: #81c784; box-shadow: 0 0 10px rgba(129, 199, 132, 0.7); animation-delay: 1.35s; }
 
     @keyframes glow {
-      0% { opacity: 0.5; transform: scale(0.94); }
-      100% { opacity: 1; transform: scale(1.06); }
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
     }
 
     .shell {
@@ -104,7 +123,7 @@
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       border: 1.5px solid var(--line);
       border-radius: 30px;
@@ -113,6 +132,12 @@
       text-align: center;
       position: relative;
       overflow: hidden;
+      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(28px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .card::before {
@@ -123,7 +148,14 @@
       right: 0;
       height: 6px;
       background: linear-gradient(90deg, #f8fafc 0%, var(--gold) 25%, #e57373 50%, var(--green) 75%, #f8fafc 100%);
-      opacity: 0.8;
+      background-size: 200% 100%;
+      animation: ribbonFlow 5s linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes ribbonFlow {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
     }
 
     .progress {
@@ -138,12 +170,13 @@
       height: 9px;
       border-radius: 50%;
       background: #e1e7ec;
-      transition: transform 0.25s, background 0.25s;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;
     }
 
     .dot.active {
       background: var(--gold);
-      transform: scale(1.28);
+      transform: scale(1.35);
+      box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.16);
     }
 
     .dot.done {
@@ -169,12 +202,32 @@
       line-height: 1.1;
       margin-bottom: 10px;
       display: inline-block;
-      animation: float 3s ease-in-out infinite;
+      animation: float 2.8s ease-in-out infinite;
+    }
+
+    .hero-emoji.sulk {
+      animation: sulkBounce 1.1s ease-in-out infinite;
+    }
+
+    .hero-emoji.celebrate {
+      animation: celebratePop 1.4s ease-in-out infinite;
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes sulkBounce {
+      0%, 100% { transform: rotate(-6deg) translateX(-3px); }
+      50% { transform: rotate(6deg) translateX(3px); }
+    }
+
+    @keyframes celebratePop {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.16) rotate(-8deg); }
+      50% { transform: scale(1.04) rotate(0deg); }
+      75% { transform: scale(1.16) rotate(8deg); }
     }
 
     h1 {
@@ -209,13 +262,14 @@
       outline: none;
       width: 100%;
       max-width: 180px;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.2s;
     }
 
     input[type="text"]:focus {
       background: #fff;
       border-color: var(--gold);
       box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.14);
+      transform: scale(1.03);
     }
 
     .btn {
@@ -226,16 +280,18 @@
       border-radius: 16px;
       padding: 12px 22px;
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       min-height: 46px;
+      position: relative;
+      overflow: hidden;
     }
 
     .btn:active {
-      transform: scale(0.97);
+      transform: scale(0.94);
     }
 
     .btn-primary {
@@ -251,16 +307,32 @@
       background: var(--green);
       color: #ffffff;
       border-color: var(--green);
+      transform: translateY(-2px);
     }
 
     .btn-open {
       background: var(--red);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(198, 40, 40, 0.18);
+      box-shadow: 0 8px 20px rgba(198, 40, 40, 0.2);
+    }
+
+    .btn-open::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 60% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
 
     .btn-open:hover {
       background: #b71c1c;
+      transform: translateY(-2px);
     }
 
     .btn-soft {
@@ -271,6 +343,12 @@
 
     .btn-soft:hover {
       background: #ebeff3;
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: default;
+      transform: none;
     }
 
     .choices {
@@ -294,14 +372,21 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: transform 0.15s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
 
     .choice-btn:hover {
       border-color: var(--gold);
       background: #fffdf7;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(201, 162, 39, 0.12);
+      transform: translateX(4px);
+      box-shadow: 0 8px 18px rgba(201, 162, 39, 0.14);
+    }
+
+    .choice-btn.picked {
+      border-color: var(--green);
+      background: var(--green-soft);
+      transform: scale(1.03);
+      box-shadow: 0 0 0 4px rgba(46, 107, 78, 0.14);
     }
 
     .choice-tag {
@@ -315,6 +400,11 @@
       justify-content: center;
       font-size: 0.92rem;
       flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .choice-btn:hover .choice-tag {
+      transform: rotate(-10deg) scale(1.1);
     }
 
     .feedback {
@@ -331,44 +421,126 @@
 
     .step {
       display: none;
-      animation: fadeIn 0.35s ease;
     }
 
     .step.active {
       display: block;
+      animation: stepIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
     }
 
     .shake {
-      animation: shake 0.36s ease;
+      animation: shake 0.4s ease;
     }
 
     .gift-stage {
+      position: relative;
       margin: 4px auto 14px;
-      width: 148px;
-      height: 148px;
+      width: 176px;
+      height: 162px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    .gift-glow {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 162, 39, 0.55) 0%, rgba(255, 255, 255, 0) 72%);
+      opacity: 0;
+      transform: scale(0.5);
+      pointer-events: none;
+    }
+
     .gift-svg {
-      width: 136px;
-      height: 136px;
-      filter: drop-shadow(0 12px 22px rgba(38, 50, 56, 0.12));
-      animation: float 2.4s ease-in-out infinite;
+      width: 152px;
+      height: 152px;
+      overflow: visible;
+      filter: drop-shadow(0 12px 22px rgba(38, 50, 56, 0.14));
+      animation: giftIdle 2.4s ease-in-out infinite;
+    }
+
+    .gift-lid {
+      transform-origin: 70px 62px;
+      transition: transform 0.65s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    .gift-stage.anticipation .gift-svg {
+      animation: giftRattle 0.45s ease-in-out;
+    }
+
+    .gift-stage.open .gift-svg {
+      animation: none;
+    }
+
+    .gift-stage.open .gift-lid {
+      transform: translate(-18px, -46px) rotate(-26deg);
+    }
+
+    .gift-stage.open .gift-glow {
+      animation: glowBurst 0.9s ease-out forwards;
+    }
+
+    @keyframes giftIdle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-4px) rotate(-2.5deg); }
+      50% { transform: translateY(-8px) rotate(0deg); }
+      75% { transform: translateY(-4px) rotate(2.5deg); }
+    }
+
+    @keyframes giftRattle {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.06, 0.94) rotate(-6deg); }
+      40% { transform: scale(0.96, 1.05) rotate(6deg); }
+      60% { transform: scale(1.08, 0.92) rotate(-5deg); }
+      80% { transform: scale(0.98, 1.04) rotate(4deg); }
+      100% { transform: scale(1.04, 0.96) rotate(0deg); }
+    }
+
+    @keyframes glowBurst {
+      0% { opacity: 0; transform: scale(0.4); }
+      40% { opacity: 1; transform: scale(1.35); }
+      100% { opacity: 0.3; transform: scale(1.75); }
+    }
+
+    .burst-item {
+      position: fixed;
+      font-size: 1.35rem;
+      pointer-events: none;
+      z-index: 99;
+      animation: flyOut 0.95s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+    }
+
+    @keyframes flyOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot)); }
+    }
+
+    .tap-heart {
+      position: fixed;
+      font-size: 1.1rem;
+      pointer-events: none;
+      z-index: 98;
+      animation: riseFade 0.85s ease-out forwards;
+    }
+
+    @keyframes riseFade {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, calc(-50% - 48px)) scale(1.3); }
     }
 
     .picked-tag {
@@ -381,6 +553,12 @@
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
+      animation: popTag 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popTag {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .row-actions {
@@ -404,7 +582,30 @@
       font-size: 1rem;
       font-weight: 600;
       color: #36393f;
+      min-height: 165px;
       box-shadow: inset 0 0 28px rgba(244, 247, 249, 0.85);
+      animation: letterReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    @keyframes letterReveal {
+      from { opacity: 0; transform: scale(0.88) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--gold);
+      margin-left: 2px;
+      vertical-align: -2px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
 
     .footer-note {
@@ -416,6 +617,7 @@
 </head>
 <body>
   <canvas id="snow-canvas"></canvas>
+  <div class="bg-floaters" id="bg-floaters"></div>
   <div class="lights" id="lights"></div>
 
   <main class="shell">
@@ -464,15 +666,21 @@
 
       <div class="step" id="step-3">
         <div class="badge">🎁 กล่องของขวัญสีขาว</div>
-        <div class="gift-stage">
+        <div class="gift-stage" id="gift-stage">
+          <div class="gift-glow"></div>
           <svg class="gift-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="22" y="58" width="96" height="66" rx="10" fill="#ffffff" stroke="#dce3e9" stroke-width="2.5"/>
-            <rect x="61" y="58" width="18" height="66" fill="#c62828"/>
-            <rect x="16" y="42" width="108" height="22" rx="8" fill="#f9fbfc" stroke="#dce3e9" stroke-width="2.5"/>
-            <rect x="61" y="42" width="18" height="22" fill="#d32f2f"/>
-            <path d="M70 42C56 16 32 22 40 38C44 45 58 42 70 42Z" fill="#e53935"/>
-            <path d="M70 42C84 16 108 22 100 38C96 45 82 42 70 42Z" fill="#c62828"/>
-            <circle cx="70" cy="40" r="7" fill="#c9a227"/>
+            <g class="gift-body">
+              <rect x="22" y="62" width="96" height="66" rx="10" fill="#ffffff" stroke="#dce3e9" stroke-width="2.5"/>
+              <rect x="61" y="62" width="18" height="66" fill="#c62828"/>
+              <rect x="23" y="62" width="94" height="6" fill="rgba(0,0,0,0.06)"/>
+            </g>
+            <g class="gift-lid">
+              <rect x="16" y="42" width="108" height="22" rx="8" fill="#f9fbfc" stroke="#dce3e9" stroke-width="2.5"/>
+              <rect x="61" y="42" width="18" height="22" fill="#d32f2f"/>
+              <path d="M70 42C56 16 32 22 40 38C44 45 58 42 70 42Z" fill="#e53935"/>
+              <path d="M70 42C84 16 108 22 100 38C96 45 82 42 70 42Z" fill="#c62828"/>
+              <circle cx="70" cy="40" r="7" fill="#c9a227"/>
+            </g>
           </svg>
         </div>
         <div class="picked-tag" id="picked-summary"></div>
@@ -485,18 +693,16 @@
 
       <div class="step" id="step-4">
         <div class="badge">🤍 Happy Birthday 26/12</div>
-        <div class="hero-emoji">🎉</div>
+        <div class="hero-emoji celebrate">🎉</div>
         <h1>สุขสันต์วันเกิดน้าาา</h1>
-        <div class="letter">
-          สุขสันต์วันเกิดน้าาาที่รักของเค้าเด็กน้อยลงอีก 1 ปีแล้วน้าาาใกล้จบ ม.5 แล้วด้วยยยอยู่กับเค้านานๆน้าา รักเธอมากกกเลยย เค้าม่ายมีอารายให้เลยมีแค่เว็บเล็กๆน้อยๆให้เธอน้าาาอยู่กับเค้าไปนานๆน้าาาเค้ารักเธอมากกรักจนไม่รู้ว่าจะรักยังไงแล้วว:&gt; อยากไปหามากเลยยไว้โตไปเราไปเที่ยวด้วยกันน้าาตั้งใจใส่สีขาวให้เยอะๆเพราะเธอชอบสีขาวเลยน้า แต่ก็อย่าเพิ่งเบื่อธีมนี้น้า อิอิ
-        </div>
+        <div class="letter" id="letter-box" title="แตะเพื่อแสดงข้อความทั้งหมด"></div>
         <button type="button" class="btn btn-primary" id="btn-replay">เล่นอีกรอบ ❄️</button>
         <div class="footer-note">26/12 • White Christmas for You</div>
       </div>
 
       <div class="step" id="step-5">
         <div class="badge">🥺 งอนแล้วนะ</div>
-        <div class="hero-emoji">😤</div>
+        <div class="hero-emoji sulk">😤</div>
         <h1>จำไว้:&lt;</h1>
         <button type="button" class="btn btn-open" id="btn-back-gift" style="width:100%; margin-top:10px;">โอ๋ๆ กลับไปเปิดก็ได้ 🎁</button>
       </div>
@@ -505,13 +711,20 @@
 
   <script>
     const ALLOWED_NAMES = new Set(['ม่อน', 'เมีย', 'แฟน', 'ภรรยา']);
+    const BLESSING_TEXT = 'สุขสันต์วันเกิดน้าาาที่รักของเค้าเด็กน้อยลงอีก 1 ปีแล้วน้าาาใกล้จบ ม.5 แล้วด้วยยยอยู่กับเค้านานๆน้าา รักเธอมากกกเลยย เค้าม่ายมีอารายให้เลยมีแค่เว็บเล็กๆน้อยๆให้เธอน้าาาอยู่กับเค้าไปนานๆน้าาาเค้ารักเธอมากกรักจนไม่รู้ว่าจะรักยังไงแล้วว:> อยากไปหามากเลยยไว้โตไปเราไปเที่ยวด้วยกันน้าาตั้งใจใส่สีขาวให้เยอะๆเพราะเธอชอบสีขาวเลยน้า แต่ก็อย่าเพิ่งเบื่อธีมนี้น้า อิอิ';
 
     const state = {
       name: '',
-      picked: ''
+      picked: '',
+      isOpening: false,
+      typeTimer: null
     };
 
     const cardEl = document.getElementById('card');
+    const giftStage = document.getElementById('gift-stage');
+    const btnOpen = document.getElementById('btn-open');
+    const btnSkip = document.getElementById('btn-skip');
+    const letterBox = document.getElementById('letter-box');
     const dots = Array.from(document.querySelectorAll('#progress .dot'));
     const steps = {
       1: document.getElementById('step-1'),
@@ -539,32 +752,82 @@
       cardEl.classList.add('shake');
     }
 
+    function resetGiftBox() {
+      state.isOpening = false;
+      giftStage.classList.remove('anticipation', 'open');
+      btnOpen.disabled = false;
+      btnSkip.disabled = false;
+    }
+
+    function spawnBurst(originEl, symbols) {
+      const rect = originEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < 16; i += 1) {
+        const el = document.createElement('span');
+        el.className = 'burst-item';
+        el.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+        const dist = 75 + Math.random() * 90;
+        el.style.left = `${cx}px`;
+        el.style.top = `${cy}px`;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 40}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 80}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+      }
+    }
+
     function fireConfetti() {
       if (typeof confetti !== 'function') return;
       const colors = ['#ffffff', '#f5e6ab', '#e57373', '#2e6b4e', '#dce3e9'];
-      confetti({
-        particleCount: 95,
-        spread: 75,
-        origin: { y: 0.6 },
-        colors
-      });
+      confetti({ particleCount: 100, spread: 80, origin: { y: 0.58 }, colors });
       setTimeout(() => {
-        confetti({
-          particleCount: 55,
-          angle: 60,
-          spread: 60,
-          origin: { x: 0 },
-          colors
-        });
-        confetti({
-          particleCount: 55,
-          angle: 120,
-          spread: 60,
-          origin: { x: 1 },
-          colors
-        });
-      }, 280);
+        confetti({ particleCount: 55, angle: 60, spread: 62, origin: { x: 0 }, colors });
+        confetti({ particleCount: 55, angle: 120, spread: 62, origin: { x: 1 }, colors });
+      }, 260);
     }
+
+    function startTypewriter(text) {
+      if (state.typeTimer) clearInterval(state.typeTimer);
+      letterBox.textContent = '';
+      let i = 0;
+      const span = document.createElement('span');
+      const caret = document.createElement('span');
+      caret.className = 'caret';
+      letterBox.appendChild(span);
+      letterBox.appendChild(caret);
+
+      state.typeTimer = setInterval(() => {
+        i += 1;
+        span.textContent = text.slice(0, i);
+        if (i >= text.length) {
+          clearInterval(state.typeTimer);
+          state.typeTimer = null;
+          caret.remove();
+        }
+      }, 26);
+    }
+
+    letterBox.addEventListener('click', () => {
+      if (state.typeTimer) {
+        clearInterval(state.typeTimer);
+        state.typeTimer = null;
+        letterBox.textContent = BLESSING_TEXT;
+      }
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      const icons = ['🤍', '❄️', '✨', '🎂', '⭐'];
+      const el = document.createElement('span');
+      el.className = 'tap-heart';
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = `${e.clientX}px`;
+      el.style.top = `${e.clientY}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 860);
+    });
 
     document.getElementById('form-name').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -575,6 +838,7 @@
       if (ALLOWED_NAMES.has(value)) {
         state.name = value;
         fb.textContent = '';
+        spawnBurst(e.submitter || input, ['🤍', '❄️', '✨', '⭐']);
         showStep(2);
       } else {
         fb.textContent = 'ใครเนี่ยไม่รู้จัก';
@@ -585,32 +849,58 @@
     document.getElementById('birthday-choices').addEventListener('click', (e) => {
       const btn = e.target.closest('.choice-btn');
       if (!btn) return;
+      document.querySelectorAll('#birthday-choices .choice-btn').forEach((b) => b.classList.remove('picked'));
+      btn.classList.add('picked');
       state.picked = btn.dataset.choice;
       document.getElementById('fb-choice').textContent = 'ถูกต้องที่สุดเลย ไม่มีผิดสักข้อ 🤍';
       document.getElementById('picked-summary').textContent = `สำหรับ${state.name} • 26/12`;
-      setTimeout(() => showStep(3), 550);
+      spawnBurst(btn, ['🎂', '🤍', '✨', '🎉']);
+      setTimeout(() => {
+        resetGiftBox();
+        showStep(3);
+      }, 650);
     });
 
-    document.getElementById('btn-open').addEventListener('click', () => {
-      showStep(4);
-      fireConfetti();
+    btnOpen.addEventListener('click', () => {
+      if (state.isOpening) return;
+      state.isOpening = true;
+      btnOpen.disabled = true;
+      btnSkip.disabled = true;
+      giftStage.classList.add('anticipation');
+
+      setTimeout(() => {
+        giftStage.classList.remove('anticipation');
+        giftStage.classList.add('open');
+        spawnBurst(giftStage, ['🤍', '🎂', '✨', '🎁', '🎉', '⭐']);
+        fireConfetti();
+      }, 450);
+
+      setTimeout(() => {
+        showStep(4);
+        startTypewriter(BLESSING_TEXT);
+      }, 1180);
     });
 
-    document.getElementById('btn-skip').addEventListener('click', () => {
+    btnSkip.addEventListener('click', () => {
+      if (state.isOpening) return;
       shakeCard();
       showStep(5);
     });
 
     document.getElementById('btn-back-gift').addEventListener('click', () => {
+      resetGiftBox();
       showStep(3);
     });
 
     document.getElementById('btn-replay').addEventListener('click', () => {
+      if (state.typeTimer) clearInterval(state.typeTimer);
       state.name = '';
       state.picked = '';
       document.getElementById('input-name').value = '';
       document.getElementById('fb-name').textContent = '';
       document.getElementById('fb-choice').textContent = '';
+      document.querySelectorAll('#birthday-choices .choice-btn').forEach((b) => b.classList.remove('picked'));
+      resetGiftBox();
       showStep(1);
     });
 
@@ -622,6 +912,22 @@
         const bulb = document.createElement('span');
         bulb.className = 'bulb';
         container.appendChild(bulb);
+      }
+    }
+
+    function buildFloaters() {
+      const container = document.getElementById('bg-floaters');
+      const icons = ['❄️', '🤍', '⭐', '🎄', '✨', '🎁'];
+      container.innerHTML = '';
+      for (let i = 0; i < 12; i += 1) {
+        const el = document.createElement('span');
+        el.className = 'floater';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${(i * 9 + 4) % 94}%`;
+        el.style.top = `${(i * 17 + 10) % 86}%`;
+        el.style.animationDelay = `${(i * 0.7) % 5}s`;
+        el.style.animationDuration = `${9 + (i % 5) * 1.6}s`;
+        container.appendChild(el);
       }
     }
 
@@ -670,6 +976,7 @@
 
     window.onload = () => {
       buildLights();
+      buildFloaters();
       resizeSnow();
       if (rafId) cancelAnimationFrame(rafId);
       drawSnow();
